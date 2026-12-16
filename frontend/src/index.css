@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Marcellus", Optima, Candara, serif;
+  --font-sans: "Cabin Variable", "Gill Sans", "Gill Sans MT", Calibri, sans-serif;
+
+  --color-ivory: #fcf7eb;
+  --color-paper: #fffcf5;
+  --color-sand: #f4ecdc;
+  --color-clay: #d9c8b4;
+  --color-line: #d5dfd8;
+  --color-seafoam: #a9d3d1;
+  --color-teal: #096069;
+  --color-teal-deep: #073b41;
+  --color-pine: #052f34;
+  --color-ink: #35403f;
+  --color-muted: #62645e;
+  --color-rust: #9c3d24;
+  --color-ochre: #86590f;
+}
+
+/* Screens with enough room, and no wish for less motion, get the landing page section that stays in place */
+@custom-variant pinned (@media (min-width: 64rem) and (min-height: 38rem) and (prefers-reduced-motion: no-preference));
+
+@layer base {
+  body {
+    @apply bg-ivory font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-normal text-teal;
+  }
+  button:not(:disabled),
+  select:not(:disabled) {
+    @apply cursor-pointer;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-teal;
+  }
+  .on-dark :focus-visible {
+    @apply outline-seafoam;
+  }
+  ::selection {
+    @apply bg-teal text-ivory;
+  }
+}
+
+/* Small spaced capitals, used for labels and buttons */
+@utility caps {
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
